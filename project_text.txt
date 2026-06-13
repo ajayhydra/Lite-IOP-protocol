@@ -1,0 +1,63 @@
+OSI Model layout for my LITE-IOP protocol
+
++-----------------------------------------------------------+
+|  Layer 7 – Application Layer                              |
+|  -------------------------------------------------------   |
+|  • Telemetry format (CBOR maps, key/value)                |
+|  • Commands (reboot, set_param, get_param)                |
+|  • OTA control messages (START / CHUNK / END)             |
+|  • Diagnostics & health reporting                         |
+|  • Device registration / status messages                  |
++-----------------------------------------------------------+
+
++-----------------------------------------------------------+
+|  Layer 6 – Presentation Layer                             |
+|  -------------------------------------------------------   |
+|  • Payload encoding: CBOR / MsgPack                       |
+|  • Optional compression (FLAG_COMPRESS)                   |
+|  • Data serialization / deserialization                   |
++-----------------------------------------------------------+
+
++-----------------------------------------------------------+
+|  Layer 5 – Session Layer                                  |
+|  -------------------------------------------------------   |
+|  • LITE-IOP handshake (ClientHello → ServerHello → CF)    |
+|  • Session key establishment (X25519 + HKDF)              |
+|  • Session nonce + IV generation                          |
+|  • Anti-replay sliding window                             |
+|  • Session tickets / key rotation                         |
++-----------------------------------------------------------+
+
++-----------------------------------------------------------+
+|  Layer 4 – Transport Layer                                |
+|  -------------------------------------------------------   |
+|  • Custom reliability over UDP                            |
+|        - Selective ACK (SACK)                             |
+|        - Sliding window (32/64 packets)                   |
+|        - Retransmission (RTO / backoff)                   |
+|        - Congestion control (AIMD)                        |
+|  • Fragmentation & reassembly (OTA chunks)                |
+|  • Sequencing (SEQ field)                                 |
++-----------------------------------------------------------+
+
++-----------------------------------------------------------+
+|  Layer 3 – Network Layer                                  |
+|  -------------------------------------------------------   |
+|  • IPv4 / IPv6                                            |
+|  • Routing                                                 |
++-----------------------------------------------------------+
+
++-----------------------------------------------------------+
+|  Layer 2 – Data Link Layer                                |
+|  -------------------------------------------------------   |
+|  • Ethernet (most common)                                 |
+|  • Wi-Fi                                                   |
+|  • Cellular (4G/LTE NB-IoT)                               |
++-----------------------------------------------------------+
+
++-----------------------------------------------------------+
+|  Layer 1 – Physical Layer                                 |
+|  -------------------------------------------------------   |
+|  • Physical electrical/ RF signals                        |
+|  • CM4 hardware interface                                 |
++-----------------------------------------------------------+
